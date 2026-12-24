@@ -1548,14 +1548,14 @@ function drawNamePlates(g, state, view) {
   if (!p.inVehicle) {
     const [sx, sy] = toScreen(p.x, p.y - 96);
     if (sx > -40 && sx < w + 40 && sy > 0 && sy < h) {
-      g.font = `900 12px ${FONT_UI}`;
-      const tw = g.measureText('YOU').width + 16;
+      g.font = `900 15px ${FONT_UI}`;
+      const tw = g.measureText('YOU').width + 20;
       g.fillStyle = 'rgba(232,161,60,0.92)';
       g.beginPath();
-      g.roundRect(sx - tw / 2, sy - 11, tw, 20, 10);
+      g.roundRect(sx - tw / 2, sy - 13, tw, 24, 12);
       g.fill();
       g.fillStyle = '#3a2808';
-      g.fillText('YOU', sx, sy + 3.5);
+      g.fillText('YOU', sx, sy + 5);
     }
   }
   // The parked cart and skiff advertise themselves.
@@ -1565,7 +1565,7 @@ function drawNamePlates(g, state, view) {
     const [sx, sy] = toScreen(vehicle.x, vehicle.y - 64);
     if (sx < -90 || sx > w + 90 || sy < 0 || sy > h) continue;
     const label = `${vehicle.name} · E`;
-    g.font = `700 13px ${FONT_UI}`;
+    g.font = `700 15px ${FONT_UI}`;
     const tw = g.measureText(label).width + 18;
     g.fillStyle = 'rgba(120,34,34,0.78)';
     g.beginPath();

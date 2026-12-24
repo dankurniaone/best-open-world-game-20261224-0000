@@ -15,7 +15,7 @@ const QUESTS = [
     giver: 'Mara the Baker, Emberwick',
     stages: [
       { text: 'Talk to Mara the Baker in Emberwick Village', x: 1580, y: 1280 },
-      { text: 'Deliver the parcel to Tomas at Lighthouse Point', x: 2885, y: 1995 },
+      { text: "Deliver Mara's parcel to Tomas at the lighthouse", x: 2885, y: 1995 },
     ],
   },
   {

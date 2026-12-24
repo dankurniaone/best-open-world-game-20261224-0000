@@ -94,10 +94,10 @@ function drawQuestTracker(g, state) {
   const objective = objectiveFor(state);
   const x = 18;
   const y = 18;
-  const w = 372;
-  g.font = `600 15.5px ${FONT_UI}`;
+  const w = 408;
+  g.font = `600 17.5px ${FONT_UI}`;
   const lines = objective ? wrapText(g, objective.text, w - 36) : ['Every errand done. The vale is yours to roam.'];
-  const h = 86 + lines.length * 21;
+  const h = 96 + lines.length * 24;
   panel(g, x, y, w, h);
   // Gold ribbon down the left edge.
   g.fillStyle = '#e8a13c';
@@ -106,28 +106,28 @@ function drawQuestTracker(g, state) {
   g.fill();
   g.textAlign = 'left';
   g.fillStyle = '#ffcf7a';
-  g.font = `800 13px ${FONT_UI}`;
+  g.font = `800 14.5px ${FONT_UI}`;
   const questLabel = objective
     ? `QUEST ${state.quest.idx + 1} OF ${QUEST_COUNT} · ${questGiver(state).toUpperCase()}`
     : 'FREE ROAM';
-  g.fillText(questLabel, x + 20, y + 27);
+  g.fillText(questLabel, x + 20, y + 30);
   g.fillStyle = '#fff7e6';
-  g.font = `800 21px ${FONT_DISPLAY}`;
-  g.fillText(objective ? objective.title : 'Saltmere Vale', x + 20, y + 55);
-  g.font = `600 15.5px ${FONT_UI}`;
+  g.font = `800 27px ${FONT_DISPLAY}`;
+  g.fillText(objective ? objective.title : 'Saltmere Vale', x + 20, y + 64);
+  g.font = `600 17.5px ${FONT_UI}`;
   g.fillStyle = '#f3e9d2';
-  lines.forEach((line, i) => g.fillText(line, x + 20, y + 80 + i * 21));
+  lines.forEach((line, i) => g.fillText(line, x + 20, y + 92 + i * 24));
   if (objective) {
     const metres = Math.round(dist(state.player.x, state.player.y, objective.x, objective.y) / 10);
     const label = `${metres} m · follow the gold light`;
-    g.font = `700 13.5px ${FONT_UI}`;
+    g.font = `700 15.5px ${FONT_UI}`;
     const tw = g.measureText(label).width + 22;
     g.fillStyle = 'rgba(232,161,60,0.92)';
     g.beginPath();
-    g.roundRect(x + 20, y + h - 4, tw, 24, 12);
+    g.roundRect(x + 20, y + h - 6, tw, 30, 15);
     g.fill();
     g.fillStyle = '#3a2808';
-    g.fillText(label, x + 31, y + h + 12.5);
+    g.fillText(label, x + 31, y + h + 14.5);
   }
 }
 
@@ -399,7 +399,7 @@ function drawEdgeArrow(g, state, view) {
   if (sx > margin && sx < view.w - margin && sy > margin && sy < view.h - margin) return;
   let ex = clamp(sx, margin, view.w - margin);
   let ey = clamp(sy, margin + 40, view.h - 196);
-  if (ex < 420 && ey < 220) ey = 226; // keep clear of the quest tracker
+  if (ex < 456 && ey < 240) ey = 248; // keep clear of the quest tracker
   if (ex > view.w - 270 && ey < 300) ey = 306; // keep clear of the minimap
   const angle = Math.atan2(sy - ey, sx - ex);
   const metres = Math.round(dist(state.player.x, state.player.y, objective.x, objective.y) / 10);
@@ -410,16 +410,16 @@ function drawEdgeArrow(g, state, view) {
   g.strokeStyle = '#8a6a1a';
   g.lineWidth = 2.4;
   g.beginPath();
-  g.moveTo(24, 0); g.lineTo(-12, -14); g.lineTo(-5, 0); g.lineTo(-12, 14);
+  g.moveTo(34, 0); g.lineTo(-17, -20); g.lineTo(-7, 0); g.lineTo(-17, 20);
   g.closePath(); g.fill(); g.stroke();
   g.restore();
-  g.font = `800 14px ${FONT_UI}`;
-  const label = `${metres} m`;
+  g.font = `800 17px ${FONT_UI}`;
+  const label = `${metres} m to goal`;
   const tw = g.measureText(label).width + 18;
-  panel(g, ex - tw / 2, ey + 20, tw, 24, 'rgba(34,28,18,0.8)', 'rgba(255,211,77,0.5)');
+  panel(g, ex - tw / 2, ey + 28, tw, 32, 'rgba(34,28,18,0.8)', 'rgba(255,211,77,0.5)');
   g.fillStyle = '#ffe9b8';
   g.textAlign = 'center';
-  g.fillText(label, ex, ey + 37);
+  g.fillText(label, ex, ey + 50);
 }
 
 export function drawHud(g, state, view) {
@@ -466,7 +466,7 @@ export function drawFullMap(g, state, view) {
   g.fillStyle = 'rgba(16,20,26,0.72)';
   g.fillRect(0, 0, view.w, view.h);
   const mw = Math.min(1040, view.w - 70);
-  const mh = Math.min(640, view.h - 56);
+  const mh = Math.min(672, view.h - 40);
   const mx = view.w / 2 - mw / 2;
   const my = view.h / 2 - mh / 2;
   // Parchment with a darker burnt edge and a stitched inner border.
@@ -498,9 +498,9 @@ export function drawFullMap(g, state, view) {
   g.fillText('roads are fast, grass is slow, and the gold light is your errand', view.w / 2, my + 74);
 
   const mapX = mx + 36;
-  const mapY = my + 92;
+  const mapY = my + 84;
   const mapW = mw - 72;
-  const mapH = mh - 196;
+  const mapH = mh - 168;
   const scale = Math.min(mapW / WORLD.width, mapH / WORLD.height);
   const drawnW = WORLD.width * scale;
   const drawnH = WORLD.height * scale;
