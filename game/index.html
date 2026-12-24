@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltmere Vale — a small open world</title>
+<meta name="description" content="Saltmere Vale: cross a hand-drawn vale on foot, by red cart, or by skiff. Deliver the parcel, light the beacons, find the cat, race the road loop.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232e7d8c'/%3E%3Cpath d='M16 5 L21 16 L16 27 L11 16 Z' fill='%239be7ff'/%3E%3C/svg%3E">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #22331f; }
+  #game { position: fixed; inset: 0; display: block; touch-action: none; cursor: pointer; }
+  #status {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Saltmere Vale, an open world game. Walk with WASD, sprint with Shift, talk with Space, borrow the cart or boat with E, open the map with M."></canvas>
+<p id="status" role="status" aria-live="polite">Saltmere Vale. Press Enter to explore the vale.</p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
