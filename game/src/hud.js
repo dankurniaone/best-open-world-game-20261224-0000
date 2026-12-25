@@ -410,16 +410,16 @@ function drawEdgeArrow(g, state, view) {
   g.strokeStyle = '#8a6a1a';
   g.lineWidth = 2.4;
   g.beginPath();
-  g.moveTo(34, 0); g.lineTo(-17, -20); g.lineTo(-7, 0); g.lineTo(-17, 20);
+  g.moveTo(48, 0); g.lineTo(-24, -28); g.lineTo(-10, 0); g.lineTo(-24, 28);
   g.closePath(); g.fill(); g.stroke();
   g.restore();
-  g.font = `800 17px ${FONT_UI}`;
+  g.font = `800 20px ${FONT_UI}`;
   const label = `${metres} m to goal`;
   const tw = g.measureText(label).width + 18;
-  panel(g, ex - tw / 2, ey + 28, tw, 32, 'rgba(34,28,18,0.8)', 'rgba(255,211,77,0.5)');
+  panel(g, ex - tw / 2, ey + 38, tw, 36, 'rgba(34,28,18,0.85)', 'rgba(255,211,77,0.65)');
   g.fillStyle = '#ffe9b8';
   g.textAlign = 'center';
-  g.fillText(label, ex, ey + 50);
+  g.fillText(label, ex, ey + 63);
 }
 
 export function drawHud(g, state, view) {

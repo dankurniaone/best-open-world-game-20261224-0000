@@ -790,13 +790,14 @@ function stageShot(name) {
     }
     state.route = routeBetween(p.x, p.y, BEACONS[2].x, BEACONS[2].y);
   } else {
-    // hero: sunset on the village road, windmill left, castle on the horizon right.
-    p.x = 1625; p.y = 1470; p.face = 1; p.moving = true; p.walkPhase = 2.2;
+    // hero: sunset, traveler in the open foreground with the village behind, so
+    // the protagonist, quest tracker and goal arrow all read at thumbnail size.
+    p.x = 1500; p.y = 1520; p.face = 1; p.moving = true; p.walkPhase = 2.2;
     p.level = 3; p.coins = 86;
     state.shardsTaken = SHARD_SPOTS.map((_, i) => i === 1 || i === 2);
     state.quest = { idx: 0, stage: 1, count: 0, timer: 0, checkpoint: 0 };
     state.timeOfDay = 0.5;
-    state.cam = { x: 1620, y: 1330, zoom: 0.95 };
+    state.cam = { x: 1560, y: 1400, zoom: 1.0 };
     state.location = 'Emberwick Village';
     state.locationUntil = state.t + 99;
     state.route = routeBetween(p.x, p.y, 2950, 1930);
