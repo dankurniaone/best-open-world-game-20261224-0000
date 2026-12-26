@@ -1532,7 +1532,7 @@ function drawNamePlates(g, state, view) {
   }
   const p = state.player;
   for (const npc of state.npcs) {
-    if (dist(p.x, p.y, npc.x, npc.y) > 400) continue;
+    if (dist(p.x, p.y, npc.x, npc.y) > 560) continue;
     const [sx, sy] = toScreen(npc.x, npc.y - 84);
     if (sx < -80 || sx > w + 80 || sy < 0 || sy > h) continue;
     g.font = `600 12.5px ${FONT_UI}`;
@@ -1544,30 +1544,18 @@ function drawNamePlates(g, state, view) {
     g.fillStyle = '#fdf6e3';
     g.fillText(npc.name, sx, sy + 3.5);
   }
-  // A gold ring at the traveler's feet and a bold tag overhead, so the hero
-  // reads in one second even when the frame shrinks to a thumbnail.
+  // A small gold tag over the traveler, so the hero is never lost in the scenery.
   if (!p.inVehicle) {
-    const [fx, fy] = toScreen(p.x, p.y + 6);
-    if (fx > -60 && fx < w + 60 && fy > 0 && fy < h) {
-      g.strokeStyle = 'rgba(58,40,8,0.55)';
-      g.lineWidth = 7;
-      g.beginPath(); g.ellipse(fx, fy, 34, 13, 0, 0, Math.PI * 2); g.stroke();
-      g.strokeStyle = '#ffd34d';
-      g.lineWidth = 4.5;
-      g.beginPath(); g.ellipse(fx, fy, 34, 13, 0, 0, Math.PI * 2); g.stroke();
-    }
-    const [sx, sy] = toScreen(p.x, p.y - 104);
+    const [sx, sy] = toScreen(p.x, p.y - 96);
     if (sx > -40 && sx < w + 40 && sy > 0 && sy < h) {
-      g.font = `900 19px ${FONT_UI}`;
-      const tw = g.measureText('YOU').width + 26;
-      g.fillStyle = 'rgba(232,161,60,0.95)';
-      g.strokeStyle = 'rgba(58,40,8,0.6)';
-      g.lineWidth = 2;
+      g.font = `900 15px ${FONT_UI}`;
+      const tw = g.measureText('YOU').width + 20;
+      g.fillStyle = 'rgba(232,161,60,0.92)';
       g.beginPath();
-      g.roundRect(sx - tw / 2, sy - 16, tw, 30, 15);
-      g.fill(); g.stroke();
+      g.roundRect(sx - tw / 2, sy - 13, tw, 24, 12);
+      g.fill();
       g.fillStyle = '#3a2808';
-      g.fillText('YOU', sx, sy + 6.5);
+      g.fillText('YOU', sx, sy + 5);
     }
   }
   // The parked cart and skiff advertise themselves.
